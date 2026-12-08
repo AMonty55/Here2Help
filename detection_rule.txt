@@ -1,0 +1,36 @@
+title: Brute Force SSH with Privilege Escalation and Backdoor Account Creation  
+id: 12345678-1234-1234-1234-123456789abc  
+status: experimental  
+description: Detects SSH brute-force attempts targeting multiple high-value or common system accounts, followed by privilege escalation via sudo and creation of a backdoor user with UID 0.  
+author: Detection Engineer  
+date: 2024/07/25  
+logsource:  
+  product: linux  
+  service: auth  
+detection:  
+  selection:  
+    - log_source: 'sshd'  
+      event_type: 'Failed password'  
+      user: ['git', 'test', 'ftpuser', 'postgres', 'user', 'admin', 'oracle', 'ftpuser']  
+      count: 5  
+      time: 10m  
+  selection2:  
+    - log_source: 'sudo'  
+      command: '/bin/cat /etc/shadow'  
+      user: '*'  
+  selection3:  
+    - log_source: 'useradd'  
+      uid: 0  
+      gid: 0  
+      user: '*'  
+  condition: selection and (selection2 or selection3)  
+fields:  
+  - user.name  
+  - source.ip  
+  - command  
+  - user.id  
+  - group.id  
+falsepositives:  
+  - Legitimate password spraying in test environments  
+  - Automated backup scripts accessing /etc/shadow  
+level: high
