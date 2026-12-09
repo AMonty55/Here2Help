@@ -1,4 +1,3 @@
-Here2Help
 Here2Help is an AI powered security log triage tool. 
 What it does is that it reads a security log file and uses the Qwen Coder AI model to label each entry as BENIGN, SUSPICIOUS, or MALICIOUS
 the severity score is set from 1 the lowest to 5 the highest.
