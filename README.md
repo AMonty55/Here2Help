@@ -8,18 +8,42 @@ Labels each log entry with a label, severity score, and a reason
 Processes a whole log file at once and saves the results
 Writes a detection rule based on the suspicious and malicious entries it finds
 Defends against prompt injection
+Includes offline tests that use a fake model, so no server or key is needed to test it
+
+Requirements:
+Python
+The libraries in requirement.txt
 
 Files:
-Here2Help.ipynb: Part 1, the first version of the tool.
-assessment.md: Report from part 1
-Lab6.ipynb: Part 2, upgraded tool
-triage_results.csv and triage_results.json: results from Part 2
-detection_rule.txt: the detection rule written by the AI
+logtriage.py: the tool
+test_logtriage.py: the offline tests
+requirements.txt: the libraries the tool needs
+.github/workflows/ci.yml: the automatic testing setup
+DEMO.md: a short demo of the tool running
+Here2Help.ipynb, Lab6.ipynb, and the result files: earlier versions from Parts 1 and 2
 
-How 2 run:
-Open Lab6.ipynb in Jupyter
-Run the cells from the top to bottom 
-When asked, enter your API key. The key is entered with getpass, so it is never saved in the notebook.
-Set LOG_FILE to the name of the log file you want to check.
+Setup:
+1. Install the requirements:
+pip install -r requirements.txt
+2. Set your model server address and API key as environment variables. Never put your key in the code.
+export QWEN_BASE_URL="your-server-address"
+export QWEN_API_KEY="your-api-key"
+
+
+How 2 Use:
+
+* See all options:
+python logtriage.py --help
+
+* Run it on a log file and generate a Sigma rule:
+python logtriage.py --input ssh_auth_log.txt --output results.csv --json results.json --rule sigma --rule-out rule.txt
+
+* Choose a specific model:
+add --model followed by the model name
+
+* Test quickly on fewer lines:
+add --limit 25
 
 Note: AI Labels can be wrong, always review the results and any generated rules before trusting them
+
+License: MIT License. See the LICENSE file.
