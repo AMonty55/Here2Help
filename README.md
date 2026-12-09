@@ -11,7 +11,7 @@ Includes offline tests that use a fake model, so no server or key is needed to t
 
 Requirements:
 Python
-The libraries in requirement.txt
+The libraries in requirements.txt
 
 Files:
 logtriage.py: the tool
